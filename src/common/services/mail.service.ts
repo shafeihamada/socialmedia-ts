@@ -24,7 +24,7 @@ export const sendMail = async ({
 }) => {
   try {
     const info = await transporter.sendMail({
-      from: "social" <`${EMAIL_USER}`>,
+      from: `"social" <${EMAIL_USER}>`,
       ...receivers,
       subject,
       html,

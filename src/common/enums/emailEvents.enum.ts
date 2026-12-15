@@ -1,5 +1,5 @@
 export enum EmailEventsEnum {
-  confirmEmail = "confirmEmail",
-  resetPassword = "resetPassword",
+  SIGNUP = "SIGNUP",
+  FORGET = "FORGET",
   twoStepVerification = "twoStepVerification",
 }

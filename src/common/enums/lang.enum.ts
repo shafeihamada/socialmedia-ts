@@ -1,4 +1,4 @@
 export enum LangEnum {
-  AR = "AR",
-  EN = "EN",
+  ar = "ar",
+  en = "en",
 }

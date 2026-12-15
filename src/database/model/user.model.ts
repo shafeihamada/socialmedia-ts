@@ -68,12 +68,12 @@ const userSchema = new mongoose.Schema<IUser>(
 
 userSchema
   .virtual("userName")
-  .set(function (value: string) {
+  .set(function (this: IUser, value: string) {
     const [firstName, lastName] = value.split(" ");
-    this.firstName = firstName;
-    this.lastName = lastName;
+    this.firstName = firstName ?? "";
+    this.lastName = lastName ?? "";
   })
-  .get(function () {
+  .get(function (this: IUser) {
     return `${this.firstName} ${this.lastName}`;
   });
 

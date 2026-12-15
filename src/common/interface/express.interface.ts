@@ -1,5 +1,11 @@
-declare module "express-serve-static-core" {
+import "express";
+
+declare module "express" {
   interface Request {
-    validate: any;
+    validate?: any;
+    file?: any;
+    files?: any;
   }
 }
+
+export {};

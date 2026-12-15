@@ -36,3 +36,6 @@ export { UserRepository, BaseRepository } from "./repository";
 
 export { cacheService, CacheService, sendMail } from "./services";
 export { emailEvents } from "./events";
+
+import "./interface/express.interface";
+export type { IResponse, IUser, IPagination } from "./interface";

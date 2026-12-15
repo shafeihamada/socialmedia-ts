@@ -8,7 +8,6 @@ import {
   type ProjectionType,
   type QueryFilter,
   type QueryOptions,
-  type RootFilterQuery,
   type Types,
   type UpdateQuery,
   type UpdateWithAggregationPipeline,
@@ -76,15 +75,19 @@ export abstract class BaseRepository<TRawDocType> {
     projection?: ProjectionType<TRawDocType> | null | undefined;
     options?: QueryOptions<TRawDocType> | null | undefined;
   }): Promise<HydratedDocument<TRawDocType>[]> {
-    return await this.model.find(filter, projection, options);
+    return (await this.model.find(
+      filter as any,
+      projection,
+      options ?? undefined
+    )) as HydratedDocument<TRawDocType>[];
   }
 
   async countDocuments({
     filter = {},
   }: {
-    filter?: RootFilterQuery<TRawDocType>;
+    filter?: QueryFilter<TRawDocType>;
   }): Promise<number> {
-    return await this.model.countDocuments(filter);
+    return await this.model.countDocuments(filter as any);
   }
 
   async pagination({
@@ -138,7 +141,7 @@ export abstract class BaseRepository<TRawDocType> {
     update: UpdateQuery<TRawDocType> | UpdateWithAggregationPipeline;
     options?: (UpdateOptions & MongooseUpdateQueryOptions<TRawDocType>) | null;
   }): Promise<UpdateWriteOpResult> {
-    return await this.model.updateOne(filter, update, options);
+    return await this.model.updateOne(filter as any, update, options);
   }
 
   async updateMany({
@@ -150,7 +153,7 @@ export abstract class BaseRepository<TRawDocType> {
     update: UpdateQuery<TRawDocType> | UpdateWithAggregationPipeline;
     options?: (UpdateOptions & MongooseUpdateQueryOptions<TRawDocType>) | null;
   }): Promise<UpdateWriteOpResult> {
-    return await this.model.updateMany(filter, update, options);
+    return await this.model.updateMany(filter as any, update, options);
   }
 
   async deleteOne({
@@ -158,7 +161,7 @@ export abstract class BaseRepository<TRawDocType> {
   }: {
     filter?: QueryFilter<TRawDocType>;
   }): Promise<DeleteResult> {
-    return await this.model.deleteOne(filter);
+    return await this.model.deleteOne(filter as any);
   }
 
   async deleteMany({
@@ -166,7 +169,7 @@ export abstract class BaseRepository<TRawDocType> {
   }: {
     filter: QueryFilter<TRawDocType>;
   }): Promise<DeleteResult> {
-    return await this.model.deleteMany(filter);
+    return await this.model.deleteMany(filter as any);
   }
 
   async findOneAndUpdate({
@@ -178,6 +181,6 @@ export abstract class BaseRepository<TRawDocType> {
     update: UpdateQuery<TRawDocType>;
     options?: QueryOptions<TRawDocType>;
   }): Promise<HydratedDocument<TRawDocType> | null> {
-    return await this.model.findOneAndUpdate(filter, update, options);
+    return await this.model.findOneAndUpdate(filter as any, update, options);
   }
 }

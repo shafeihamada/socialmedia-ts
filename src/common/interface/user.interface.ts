@@ -11,6 +11,9 @@ export interface IUser {
   role: RoleEnum;
   provider: ProviderEnum;
   image?: string;
+  profilePicture?: string;
+  coverPictures?: string[];
   confirmEmail?: Date | string;
   changeCredentialsAt?: Date | string;
+  changeCredentialsTime?: Date | string;
 }

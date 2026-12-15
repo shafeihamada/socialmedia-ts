@@ -3,7 +3,7 @@ import { client } from "../../database/redis.connection";
 import { EmailEventsEnum } from "../enums";
 
 export class CacheService {
-  private client: RedisClientType = client as RedisClientType;
+  private client: RedisClientType = client as unknown as RedisClientType;
 
   constructor() {}
 
