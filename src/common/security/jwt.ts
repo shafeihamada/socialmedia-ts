@@ -79,20 +79,21 @@ export class TokenService {
   createTokens = ({
     payload = {},
     options = {},
-    role = RoleEnum.user,
   }: {
-    payload: string | Buffer | object;
-    options?: SignOptions;
-    role?: RoleEnum;
+    payload?: string | Buffer | object;
+    options: SignOptions;
   }) => {
-    const secrets = this.getRoleSecret(role);
+    if (!options.audience || !Array.isArray(options.audience)) {
+      throw new BadRequestException("audience must be an array");
+    }
+
+    const secrets = this.getRoleSecret(options.audience[0] as RoleEnum);
     const jwtid = crypto.randomBytes(10).toString("hex");
 
     const accessToken = this.createToken({
       payload,
       options: {
         ...options,
-        audience: [role],
         expiresIn: configService.JWT_ACCESS_EXP,
         jwtid,
       },
@@ -103,7 +104,6 @@ export class TokenService {
       payload,
       options: {
         ...options,
-        audience: [role],
         expiresIn: configService.JWT_REFRESH_EXP as SignOptions["expiresIn"],
         jwtid,
       },
