@@ -43,3 +43,43 @@ authRouter.post(
     }
   )
 );
+
+authRouter.post(
+  "/login",
+  validation(loginSchema),
+  responseFormatter(
+    async (
+      req: Request,
+      res: Response,
+      next: NextFunction
+    ): Promise<IResponse<ILoginResponse>> => {
+      const data: ILoginResponse = await authService.login(req.validate.body);
+      return {
+        message: "user logged in",
+        data,
+        status: 200,
+      };
+    }
+  )
+);
+
+authRouter.post(
+  "/login-with-google",
+  validation(loginWithGoogleSchema),
+  responseFormatter(
+    async (
+      req: Request,
+      res: Response,
+      next: NextFunction
+    ): Promise<IResponse<ILoginResponse>> => {
+      const { tokens, status } = await authService.loginWithGmail(
+        req.validate.body
+      );
+      return {
+        message: "user logged in with google",
+        data: tokens,
+        status,
+      };
+    }
+  )
+);
