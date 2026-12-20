@@ -43,3 +43,10 @@ export const signupSchema = (lang: LangEnum) =>
       otp: z.string().length(4),
     }),
   });
+
+export const loginWithGoogleSchema = (lang: LangEnum) =>
+  z.object({
+    body: z.strictObject({
+      idToken: z.string(),
+    }),
+  });
