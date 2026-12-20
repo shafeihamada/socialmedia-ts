@@ -175,4 +175,37 @@ export class AuthService {
   };
 }
 
+login = async ({ email, password }: loginDTO): Promise<ILoginResponse> => {
+    const user = await this.userRepo.findOne({
+      filter: { email },
+      options: { lean: true },
+    });
+
+    if (!user) throw new NotFoundException("user not found");
+
+    if (!user.confirmEmail) {
+      await this.createAndSendOtp({
+        user: user as unknown as HUser,
+        subject: EmailEventsEnum.SIGNUP,
+      });
+      throw new ForbiddenException("user not confirmed , check your email");
+    }
+
+    const matchPassword = await myCompare({
+      plainText: password,
+      encrypted: user.password,
+      lib: HashEnum.argon2,
+    });
+    if (!matchPassword) throw new NotFoundException("user not found");
+
+    const tokens = this.tokenService.createTokens({
+      options: {
+        subject: user._id.toString(),
+        issuer: "social-app",
+        audience: [user.role],
+      },
+    });
+
+    return tokens;
+  };
 export const authService = new AuthService();
