@@ -208,4 +208,47 @@ login = async ({ email, password }: loginDTO): Promise<ILoginResponse> => {
 
     return tokens;
   };
+
+loginWithGmail = async (data: loginWithGoogleDTO) => {
+    const ticket = await this.client.verifyIdToken({
+      idToken: data.idToken,
+      audience: GOOGLE_CLIENT_ID,
+    });
+
+    const payload = ticket.getPayload();
+    if (!payload) throw new NotFoundException("Invalid Google token");
+
+    const { email, email_verified, picture, name } = payload;
+    if (!email_verified) {
+      throw new UnauthorizedException("this email is not verified");
+    }
+
+    let status = 200;
+    let user = await this.userRepo.findOne({ filter: { email: email! } });
+
+    if (!user) {
+      user = await this.userRepo.create({
+        data: {
+          email: email!,
+          image: picture,
+          userName: name,
+          provider: ProviderEnum.google,
+          confirmEmail: new Date(),
+        },
+      });
+      status = 201;
+    }
+
+    const tokens = this.tokenService.createTokens({
+      options: {
+        subject: user.id || user._id.toString(),
+        issuer: "social-app",
+        audience: [user.role],
+      },
+    });
+
+    return { tokens, status };
+  };
+
+
 export const authService = new AuthService();
