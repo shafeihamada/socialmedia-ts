@@ -16,6 +16,9 @@ dbConnect().then(() => {
 
 app.use(express.json());
 
+app.use("/auth", routers.authRouter);
+app.use("/user", routers.userRouter);
+
 app.get("/", (req: Request, res: Response, next: NextFunction) => {
   res.status(200).json({
     message: "hello",
